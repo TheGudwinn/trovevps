@@ -140,4 +140,4 @@ Found a bug or have an idea? Open an [issue](https://github.com/TheGudwinn/trove
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+GPL-3.0, see [LICENSE](LICENSE).

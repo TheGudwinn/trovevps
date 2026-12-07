@@ -140,4 +140,4 @@ src-tauri/      Rust: russh (SSH, SFTP, туннели), keyring, команды
 
 ## Лицензия
 
-MIT, см. [LICENSE](LICENSE).
+GPL-3.0, см. [LICENSE](LICENSE).
