@@ -12,6 +12,8 @@
 
 **English** · [Русский](README.ru.md)
 
+**Website:** [trovevps.guddion.ru](https://trovevps.guddion.ru/en/) · [SSH client for Windows](https://trovevps.guddion.ru/en/ssh-client-for-windows/) · [PuTTY and WinSCP alternative](https://trovevps.guddion.ru/en/putty-winscp-alternative/) · [SSH tunnel to a database](https://trovevps.guddion.ru/en/ssh-tunnel-to-database/)
+
 [Overview](#overview) · [Tour](#tour) · [Features](#features) · [Security](#security) · [Run it](#run-it) · [Plans](#plans)
 
 <img src="docs/screenshots/en-servers-live.png" alt="TroveVPS" width="900" />
