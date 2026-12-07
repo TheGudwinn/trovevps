@@ -115,14 +115,14 @@ export function SftpView({ visible }: { visible: boolean }) {
         </div>
       ) : (
         <>
-          <div className="flex items-center gap-3">
+          <div className="@container flex items-center gap-3">
             <ServerSelect servers={servers.data} value={serverId} onChange={switchServer} />
-            <div className="ml-auto flex items-center gap-2">
-              <Button onClick={uploadArchive} disabled={localSel.length !== 1 || !remotePath} title={t("Выберите слева архив .tar, .tar.gz или .tar.zst: он распакуется в текущую папку сервера")}>
-                <ArchiveRestore size={15} />  {t("Распаковать на сервере")}
+            <div className="ml-auto flex items-center gap-2 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
+              <Button onClick={uploadArchive} aria-label={t("Распаковать на сервере")} disabled={localSel.length !== 1 || !remotePath} title={t("Выберите слева архив .tar, .tar.gz или .tar.zst: он распакуется в текущую папку сервера")}>
+                <ArchiveRestore size={15} /><span className="hidden @[1000px]:inline">{t("Распаковать на сервере")}</span>
               </Button>
-              <Button onClick={downloadArchive} disabled={remoteSel.length !== 1 || !localPath} title={t("Выбранная папка сервера одним архивом в текущую локальную папку")}>
-                <ArchiveX size={15} />  {t("Скачать архивом")}
+              <Button onClick={downloadArchive} aria-label={t("Скачать архивом")} disabled={remoteSel.length !== 1 || !localPath} title={t("Выбранная папка сервера одним архивом в текущую локальную папку")}>
+                <ArchiveX size={15} /><span className="hidden @[1000px]:inline">{t("Скачать архивом")}</span>
               </Button>
               <Button onClick={upload} disabled={localSel.length === 0 || !remotePath} title={t("Загрузить выбранное на сервер")}>
                 
