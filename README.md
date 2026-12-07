@@ -1,11 +1,8 @@
 <div align="center">
 
-<img src="public/logo.svg" width="84" alt="TroveVPS" />
+<img src="docs/banner.en.svg" alt="TroveVPS" width="900" />
 
-# TroveVPS
-
-**A desktop app for people who run their own servers.**
-Terminal, files, server stats, tunnels and an AI helper, all in one window.
+<br />
 
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
 [![Rust](https://img.shields.io/badge/Rust-russh-DEA584?style=flat-square&logo=rust&logoColor=white)](https://github.com/Eugeny/russh)
@@ -15,99 +12,100 @@ Terminal, files, server stats, tunnels and an AI helper, all in one window.
 
 **English** · [Русский](README.ru.md)
 
-<br />
+[Overview](#overview) · [Tour](#tour) · [Features](#features) · [Security](#security) · [Run it](#run-it) · [Plans](#plans)
 
-<img src="docs/screenshots/en-servers.png" alt="TroveVPS, the servers screen" width="900" />
+<img src="docs/screenshots/en-servers-live.png" alt="TroveVPS" width="900" />
 
 </div>
 
-<br />
+## Overview
 
-## <img src="docs/icons/compass.svg" width="26" height="26" align="top" />&nbsp; What it is
-
-TroveVPS is a Windows app for connecting to your Linux servers over SSH. You can open a terminal, move files, see how loaded a server is, forward ports and ask an AI to help. It tries to be calm and clear, and it warns you before you do something risky.
-
-A few things I care about:
-
-- **Your secrets stay on your computer.** Passwords and keys go into the Windows credential store, not into a settings file.
-- **It is hard to break things by accident.** The app checks the server's fingerprint, warns about dangerous commands and can undo what the AI did.
-- **Everything is in one place.** Servers, terminal, files, stats, Docker, tunnels and AI.
-- **Russian and English** interface, dark and light theme.
-
-## <img src="docs/icons/tour.svg" width="26" height="26" align="top" />&nbsp; A quick look
-
-
-### Servers
-
-Simple tiles by default. If you want more, switch to live cards: each server shows CPU, memory, disk and response time.
+TroveVPS is a Windows app for working with Linux servers over SSH. Open a terminal, move files, check how loaded a server is, forward ports, or ask an AI for help. The interface is calm and clear, and the app warns you before anything risky.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/en-servers.png" alt="Tiles" /><br /><sub>Tiles: quiet, with key and backup status.</sub></td>
-<td width="50%"><img src="docs/screenshots/en-servers-live.png" alt="Live cards" /><br /><sub>Live cards: the rings refresh every 15 seconds.</sub></td>
+<td width="33%" valign="top"><img src="docs/icons/lock.svg" width="28" height="28" /><br /><b>Secrets stay with you</b><br /><sub>Passwords and keys live in the Windows credential store, not in a settings file.</sub></td>
+<td width="33%" valign="top"><img src="docs/icons/shield.svg" width="28" height="28" /><br /><b>Hard to break things</b><br /><sub>Fingerprint check, warnings for dangerous commands, undo for what the AI did.</sub></td>
+<td width="33%" valign="top"><img src="docs/icons/compass.svg" width="28" height="28" /><br /><b>Everything in one place</b><br /><sub>Servers, terminal, files, stats, Docker, tunnels and AI in one window.</sub></td>
+</tr>
+</table>
+
+## Tour
+
+### Servers
+
+Simple tiles by default. Switch to live cards when you want CPU, memory, disk and response time for every server at a glance.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/en-servers.png" alt="Tiles" /><br /><b>Tiles</b><br /><sub>Quiet, with key and backup status.</sub></td>
+<td width="50%" valign="top"><img src="docs/screenshots/en-servers-live.png" alt="Live cards" /><br /><b>Live cards</b><br /><sub>Rings refresh every 15 seconds.</sub></td>
 </tr>
 </table>
 
 ### Dashboard
 
-CPU, memory and swap, load, disks and the heaviest processes on one page. If something is wrong, like a failed service or a full disk, you see it at the top.
+CPU, memory and swap, load, disks and the heaviest processes on one page. If something is wrong, like a failed service or a full disk, it shows at the top.
 
 <img src="docs/screenshots/en-dashboard.png" alt="Dashboard" width="900" />
 
-### Terminal
+### Terminal and files
 
-Tabs, split view, saved commands, and a Protection mode that stops you before something like `rm -rf /` on a production server.
+The terminal has tabs, split view, saved commands and a Protection mode that stops you before something like `rm -rf /`. The file manager shows your computer and the server side by side, packs and unpacks archives right on the server, and checks configs before you save them.
 
-<img src="docs/screenshots/en-terminal.png" alt="Terminal" width="900" />
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/en-terminal.png" alt="Terminal" /><br /><b>Terminal</b><br /><sub>Snippets on the right, Protection on top.</sub></td>
+<td width="50%" valign="top"><img src="docs/screenshots/en-files.png" alt="Files" /><br /><b>Files</b><br /><sub>Two panes with transfer progress.</sub></td>
+</tr>
+</table>
 
-### Files
+### AI helper and tunnels
 
-Your computer on the left, the server on the right. You can see transfer progress, pack and unpack archives right on the server, change permissions and edit files. Before saving a config, the editor can check it for errors.
+Tell the AI what you want. It suggests a plan, and every step shows its command and how to undo it. Nothing runs until you press the button, steps stop at the first error, and one click rolls everything back. Tunnels open a closed database or panel on `127.0.0.1`, or start a SOCKS5 proxy.
 
-<img src="docs/screenshots/en-files.png" alt="Files" width="900" />
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/en-ai-plan.png" alt="AI plan" /><br /><b>AI plan</b><br /><sub>Review, run, roll back.</sub></td>
+<td width="50%" valign="top"><img src="docs/screenshots/en-tunnels.png" alt="Tunnels" /><br /><b>Tunnels</b><br /><sub>Forwarded ports and a SOCKS5 proxy.</sub></td>
+</tr>
+</table>
 
-### AI helper
-
-Tell it what you want. It suggests a plan, and every step shows the command and how to undo it. Nothing runs until you press the button. Steps run in order, stop at the first error, and one click rolls everything back. Passwords are hidden from the text sent to the AI.
-
-<img src="docs/screenshots/en-ai-plan.png" alt="AI plan" width="900" />
-
-### Tunnels
-
-Open a closed database or admin panel on `127.0.0.1`, or start a SOCKS5 proxy. Tunnels can start by hand or when the app launches.
-
-<img src="docs/screenshots/en-tunnels.png" alt="Tunnels" width="900" />
-
-### Light theme
-
+<details>
+<summary><b>Light theme</b></summary>
 
 <img src="docs/screenshots/en-dashboard-light.png" alt="Light theme" width="900" />
 
-## <img src="docs/icons/list.svg" width="26" height="26" align="top" />&nbsp; What is inside
+</details>
 
+## Features
 
-| Area | What you get |
-| --- | --- |
-| Connections | Password or key login, jump hosts, fingerprint check, auto-reconnect, import from `~/.ssh/config` and PuTTY |
-| Terminal | Tabs, split view, saved commands, protection from dangerous commands, one command on many servers |
-| Files (SFTP) | Two panes, progress, archives on the server, permissions, editor with config checks |
-| Monitoring | Live dashboard, failed services, disks, top processes, response time, backup status |
-| Docker | Containers and their state |
-| Tunnels | Local port forwarding and SOCKS5, autostart |
-| AI | Works with Anthropic or any OpenAI-compatible API, three modes (Ask, Read, Auto), plans with rollback |
-| Security | Server security checklist, ready-made hardening recipes |
-| Comfort | Command palette on <kbd>Ctrl</kbd>+<kbd>K</kbd>, export and import of your data |
+<table>
+<tr>
+<td width="33%" valign="top"><img src="docs/icons/server.svg" width="28" height="28" /><br /><b>Connections</b><br /><sub>Password or key, jump hosts, auto-reconnect, import from ssh config and PuTTY.</sub></td>
+<td width="33%" valign="top"><img src="docs/icons/terminal.svg" width="28" height="28" /><br /><b>Terminal</b><br /><sub>Tabs, split view, saved commands, one command on many servers.</sub></td>
+<td width="33%" valign="top"><img src="docs/icons/files.svg" width="28" height="28" /><br /><b>Files (SFTP)</b><br /><sub>Two panes, archives on the server, permissions, editor with config checks.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="docs/icons/gauge.svg" width="28" height="28" /><br /><b>Monitoring</b><br /><sub>Live dashboard, failed services, disks, top processes, backup status.</sub></td>
+<td width="33%" valign="top"><img src="docs/icons/tunnel.svg" width="28" height="28" /><br /><b>Tunnels</b><br /><sub>Local port forwarding and SOCKS5, autostart.</sub></td>
+<td width="33%" valign="top"><img src="docs/icons/ai.svg" width="28" height="28" /><br /><b>AI</b><br /><sub>Anthropic or any OpenAI-compatible API. Ask, Read and Auto modes, plans with rollback.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="docs/icons/list.svg" width="28" height="28" /><br /><b>Security checks</b><br /><sub>A server security checklist and ready-made hardening recipes.</sub></td>
+<td width="33%" valign="top"><img src="docs/icons/theme.svg" width="28" height="28" /><br /><b>Looks</b><br /><sub>Dark and light theme, Russian and English.</sub></td>
+<td width="33%" valign="top"><img src="docs/icons/compass.svg" width="28" height="28" /><br /><b>Comfort</b><br /><sub>Command palette on Ctrl+K, export and import of your data.</sub></td>
+</tr>
+</table>
 
-## <img src="docs/icons/privacy.svg" width="26" height="26" align="top" />&nbsp; Security and privacy
-
+## Security
 
 - Passwords and private keys are stored in the Windows credential store.
 - On the first connection the app shows the server's fingerprint and asks you to confirm it. If the key changes later, the connection is stopped.
 - The AI sees only what you let it read, and passwords are masked. In Ask mode nothing runs without your click.
 - There is no telemetry. The app talks to your servers and, if you turn it on, to the AI provider you chose.
 
-## <img src="docs/icons/rocket.svg" width="26" height="26" align="top" />&nbsp; Getting started
-
+## Run it
 
 You need [Node.js](https://nodejs.org) 20 or newer, [Rust](https://rustup.rs) and the [Tauri requirements for Windows](https://tauri.app/start/prerequisites/).
 
@@ -118,20 +116,10 @@ npm install
 npm run tauri dev
 ```
 
-To build an installer:
+Build an installer with `npm run tauri build`. To run only the interface in a browser (no SSH, handy for design work), use `npm run dev`.
 
-```powershell
-npm run tauri build
-```
-
-To run just the interface in a browser (no SSH, handy for design work):
-
-```powershell
-npm run dev
-```
-
-## <img src="docs/icons/wrench.svg" width="26" height="26" align="top" />&nbsp; How it is built
-
+<details>
+<summary><b>How it is built</b></summary>
 
 ```
 src/            React 19, TypeScript, Tailwind v4, zustand, TanStack Query, xterm.js
@@ -140,14 +128,12 @@ src/            React 19, TypeScript, Tailwind v4, zustand, TanStack Query, xter
 src-tauri/      Rust: russh (SSH, SFTP, tunnels), keyring, Tauri commands
 ```
 
-## <img src="docs/icons/map.svg" width="26" height="26" align="top" />&nbsp; Plans
+</details>
 
+## Plans
 
 - [ ] Auto-update and public releases
 - [ ] History charts on the dashboard
 - [ ] macOS and Linux builds
-
-## <img src="docs/icons/heart.svg" width="26" height="26" align="top" />&nbsp; Feedback
-
 
 Found a bug or have an idea? Open an [issue](https://github.com/TheGudwinn/trovevps/issues).
