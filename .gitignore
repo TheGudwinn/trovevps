@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Личные заметки и инструменты разработки
+/memory/
+/PROMPT.md
+/.claude/
