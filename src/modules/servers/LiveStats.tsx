@@ -45,7 +45,7 @@ export function LiveStats({ server }: { server: Server }) {
 
   if (!enabled) return <p className="text-xs text-muted">{t("Метрики появятся после проверки сервера.")}</p>;
   if (q.isError) return <p className="text-xs text-muted">{t("нет данных")}</p>;
-  if (!q.data) return <div className="skel h-24 rounded-2xl" aria-hidden />;
+  if (!q.data?.m) return <div className="skel h-24 rounded-2xl" aria-hidden />;
 
   const { m, ms } = q.data;
   const mem = m.memTotalKb ? (m.memUsedKb / m.memTotalKb) * 100 : 0;

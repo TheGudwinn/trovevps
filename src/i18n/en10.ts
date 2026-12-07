@@ -104,4 +104,5 @@ export const EN10: Record<string, string> = {
   "процессор": "CPU",
   "память": "memory",
   "диск": "disk",
+  "Раздел не открылся": "This section failed to open",
 };

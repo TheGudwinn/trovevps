@@ -187,7 +187,7 @@ function LanguageSettings() {
         <h2 className="text-base font-medium">{t("Язык интерфейса")}</h2>
       </div>
       <p className="text-sm text-muted">{t("Меняется сразу. На этом же языке отвечает ИИ-помощник.")}</p>
-      <div role="radiogroup" aria-label={t("Язык интерфейса")} className="inline-flex gap-1 rounded-full bg-bg p-1">
+      <div role="radiogroup" aria-label={t("Язык интерфейса")} className="inline-flex gap-1 self-start rounded-full bg-bg p-1">
         {opts.map((o) => (
           <button
             key={o.id}

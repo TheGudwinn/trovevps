@@ -1,3 +1,4 @@
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -215,6 +216,7 @@ export default function App() {
         {/* Терминалы остаются смонтированными, чтобы сессии не обрывались при смене раздела. */}
         <TerminalView visible={active === "terminal"} />
         <SftpView visible={active === "sftp"} />
+        <ErrorBoundary key={active}>
         {active === "servers" ? (
           <ServersView />
         ) : active === "diagnose" ? (
@@ -256,6 +258,7 @@ export default function App() {
             </div>
           </div>
         )}
+        </ErrorBoundary>
       </main>
       </div>
       <Palette />
