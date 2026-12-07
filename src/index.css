@@ -1,0 +1,498 @@
+@import "@fontsource/onest/400.css";
+@import "@fontsource/onest/500.css";
+@import "@fontsource/onest/600.css";
+@import "@fontsource/onest/700.css";
+@import "tailwindcss";
+
+/* Дизайн-система Kae Mods: графит, чёрный, белый. Большие радиусы, плавающие блоки, белые pill-кнопки. */
+@theme {
+  --color-ink-0: #0b0b0c;
+  --color-ink-1: #17181a;
+  --color-ink-2: #222326;
+  --color-ink-3: #2d2f33;
+  --color-bg: #0b0b0c;
+  --color-panel: #17181a;
+  --color-raised: #222326;
+  --color-line: #2d2f33;
+  --color-fg: #f5f5f6;
+  --color-muted: #a6a8ad;
+  --color-dim: #7e8085;
+  --color-accent: #ffffff;
+  --color-danger: #ef7b73;
+  --color-ok: #8be0b0;
+  --color-warn: #f0b56a;
+  --font-sans: "Onest", "Segoe UI Variable", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 30px;
+  --radius-card: 30px;
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --accent: #ffffff;
+  /* цвет полупрозрачных подсветок: белый на тёмной теме, чёрный на светлой */
+  --ov: 255 255 255;
+}
+
+/* Светлая тема: тёплая бумага, белые карточки, графитовый текст. Радиусы и ритм те же. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ov: 20 22 26;
+  --color-ink-0: #ecedee;
+  --color-ink-1: #ffffff;
+  --color-ink-2: #f1f2f3;
+  --color-ink-3: #dcdee1;
+  --color-bg: #ecedee;
+  --color-panel: #ffffff;
+  --color-raised: #f1f2f3;
+  --color-line: #dcdee1;
+  --color-fg: #15171a;
+  --color-muted: #5c6066;
+  --color-dim: #8b8e94;
+  --color-accent: #15171a;
+  --color-danger: #d1403a;
+  --color-ok: #1d8a52;
+  --color-warn: #b4701a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  background: transparent;
+}
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection {
+  background: rgb(var(--ov) / 0.22);
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(var(--ov) / 0.7);
+  outline-offset: 2px;
+}
+
+/* поле без своей рамки: фокус показывает обёртка вокруг него */
+.bare-input:focus-visible {
+  outline: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-3) transparent;
+}
+
+/* ---------- оболочка: внешний слой (rail), страница вставлена блоком ---------- */
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--color-ink-1);
+  border-radius: 28px;
+  overflow: hidden;
+}
+.shell.maximized {
+  border-radius: 0;
+}
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  height: 68px;
+  padding: 0 16px 0 24px;
+  user-select: none;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-fg);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.top-sftp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--color-fg);
+  color: var(--color-ink-0);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 220ms var(--ease-spring),
+    transform 160ms var(--ease-spring);
+}
+.top-sftp:hover {
+  background: color-mix(in srgb, var(--color-fg) 86%, var(--color-bg));
+}
+.top-sftp:active {
+  transform: scale(0.97);
+}
+.chip-v {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--color-ink-2);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.winctl {
+  display: flex;
+  gap: 8px;
+}
+.winbtn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-ink-2);
+  color: var(--color-muted);
+  transition:
+    background 200ms var(--ease-spring),
+    color 200ms var(--ease-spring);
+}
+.winbtn:hover {
+  background: var(--color-ink-3);
+  color: var(--color-fg);
+}
+.winbtn-close:hover {
+  background: var(--color-fg);
+  color: var(--color-ink-0);
+}
+.rail {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 96px;
+  flex-shrink: 0;
+  /* снизу запас под скруглённый уголок выбранного пункта (28) + радиус страницы (36) + её отступ (14) */
+  padding: 64px 0 78px;
+  gap: 4px;
+}
+.rail-logo-unused {
+  height: 52px;
+  margin: 0 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-fg);
+  color: var(--color-ink-0);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.rail-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 56px;
+  margin: 0 14px;
+  border-radius: 999px;
+  color: var(--color-dim);
+  font-size: 11px;
+  transition: color 200ms var(--ease-spring);
+}
+.rail-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(var(--ov) / 0.07);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-spring);
+}
+.rail-item:hover::before {
+  opacity: 1;
+}
+.rail-item[aria-current="page"]::before {
+  opacity: 0;
+}
+.rail-item:hover,
+.rail-item[aria-current="page"] {
+  color: var(--color-fg);
+}
+.rail-item[aria-current="page"] svg {
+  filter: drop-shadow(0 0 10px rgb(var(--ov) / 0.5));
+}
+/* выбранный пункт: вкладка, которая вырастает в блок страницы, с мягкими внутренними углами */
+.rail-ind {
+  position: absolute;
+  left: 14px;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 999px 0 0 999px;
+  background: var(--color-ink-0);
+  pointer-events: none;
+}
+.rail-ind-ready {
+  transition:
+    transform 380ms var(--ease-spring),
+    height 380ms var(--ease-spring),
+    opacity 160ms;
+}
+.rail-ind::before,
+.rail-ind::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+.rail-ind::before {
+  top: -28px;
+  background: radial-gradient(circle at 0 0, transparent 28px, var(--color-ink-0) 28.5px);
+}
+.rail-ind::after {
+  bottom: -28px;
+  background: radial-gradient(circle at 0 100%, transparent 28px, var(--color-ink-0) 28.5px);
+}
+.page {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0 14px 14px 0;
+  border-radius: 36px;
+  background: var(--color-ink-0);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- поля: фокус плавно «разгорается» кольцом ---------- */
+.field {
+  border: 0;
+  background: rgb(var(--ov) / 0.06);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(var(--ov) / 0.08),
+    0 0 0 0 rgb(var(--ov) / 0);
+  transition:
+    background 280ms var(--ease-spring),
+    box-shadow 360ms var(--ease-spring);
+}
+.field:hover {
+  background: rgb(var(--ov) / 0.09);
+}
+.field:focus,
+.field:focus-visible,
+.field[aria-expanded="true"] {
+  background: rgb(var(--ov) / 0.1);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(var(--ov) / 0.6),
+    0 0 0 5px rgb(var(--ov) / 0.1);
+  outline: none;
+}
+.select-pop {
+  animation: select-pop 220ms var(--ease-spring);
+}
+@keyframes select-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+
+/* чекбоксы в стиле приложения */
+input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 7px;
+  background: rgb(var(--ov) / 0.08);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--ov) / 0.18);
+  cursor: pointer;
+  transition:
+    background 200ms var(--ease-spring),
+    box-shadow 200ms var(--ease-spring);
+}
+input[type="checkbox"]:hover {
+  background: rgb(var(--ov) / 0.14);
+}
+input[type="checkbox"]::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin-top: -2px;
+  border-left: 2px solid var(--color-ink-0);
+  border-bottom: 2px solid var(--color-ink-0);
+  transform: rotate(-45deg) scale(0);
+  transition: transform 220ms var(--ease-spring);
+}
+input[type="checkbox"]:checked {
+  background: var(--color-fg);
+  box-shadow: none;
+}
+input[type="checkbox"]:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+/* ---------- мелочи ---------- */
+.pill-tabs {
+  display: inline-flex;
+  position: relative;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--color-ink-1);
+}
+.pill-tab {
+  position: relative;
+  z-index: 1;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--color-muted);
+  transition:
+    background 220ms var(--ease-spring),
+    color 220ms var(--ease-spring);
+}
+.pill-tab:hover {
+  color: var(--color-fg);
+}
+.pill-tab[aria-selected="true"] {
+  background: var(--color-fg);
+  color: var(--color-ink-0);
+}
+
+.btn-pill {
+  transition:
+    background-color 220ms var(--ease-spring),
+    color 220ms var(--ease-spring),
+    transform 160ms var(--ease-spring);
+}
+.btn-pill:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.top-sftp[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+
+/* Подсказки */
+.tip {
+  position: fixed;
+  z-index: 100;
+  max-width: 280px;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--color-ink-3);
+  color: var(--color-fg);
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
+  animation: tip-in 160ms var(--ease-spring);
+}
+.tip-below { transform: translate(-50%, 0); }
+@keyframes tip-in { from { opacity: 0; scale: 0.96; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }
+
+/* Панель: «Ещё» и настройки внизу */
+.rail-bottom { margin-top: auto; }
+.more-pop {
+  position: fixed;
+  left: 92px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 190px;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 26px;
+  background: var(--color-ink-2, #232427);
+  box-shadow: 0 0 0 1px rgb(var(--ov) / 0.07), 0 24px 60px rgb(0 0 0 / 0.6);
+  animation: tip-in 180ms var(--ease-spring);
+}
+.more-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 14px;
+  text-align: left;
+  transition: background 150ms, color 150ms;
+}
+.more-item:hover, .more-item[aria-current="page"] { background: rgb(var(--ov) / 0.08); color: var(--color-fg); }
+
+.loader { display: inline-flex; align-items: center; gap: 12px; color: var(--color-muted); font-size: 14px; }
+.loader-dots span { display: inline-block; animation: dot 1.2s ease-in-out infinite; }
+.loader-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loader-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2px); } }
+/* Раздел появляется мягко: полупрозрачность и небольшой подъём. Работает и для вкладок, которые просто показываются из hidden. */
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page > * { animation: page-in 240ms var(--ease-spring) both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+.modal-back { animation: fade-in 180ms ease-out both; }
+.modal-card { animation: modal-in 260ms var(--ease-spring) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 320ms var(--ease-spring) both; }
+@media (prefers-reduced-motion: reduce) {
+  .more-pop, .rise, .loader-dots span, .page > *, .modal-back, .modal-card { animation: none !important; }
+}
+
+.skel { background: linear-gradient(100deg, rgb(var(--ov) / 0.04) 30%, rgb(var(--ov) / 0.09) 50%, rgb(var(--ov) / 0.04) 70%); background-size: 220% 100%; animation: skel 1.6s ease-in-out infinite; }
+@keyframes skel { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.status-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--color-line); }
+.status-dot-bad { background: var(--color-danger); box-shadow: 0 0 10px rgb(255 90 90 / 0.5); }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+
+/* белый логотип на светлой теме */
+:root[data-theme="light"] img[src="/logo.svg"] {
+  filter: invert(1);
+}

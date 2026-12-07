@@ -1,0 +1,28 @@
+/** Диагностика. */
+export const EN9: Record<string, string> = {
+  "Диагностика": "Diagnostics",
+  "Вот результат диагностики сервера. Объясни по порядку, что тут серьёзно, и предложи, как исправить:\n{0}": "Here is the server diagnostics result. Explain in order what is serious and suggest how to fix it:\n{0}",
+  "Быстрая проверка здоровья сервера: диск, память, нагрузка, упавшие службы, ошибки в журнале, подбор паролей. Ничего не меняет, только читает.": "A quick server health check: disk, memory, load, failed services, journal errors, password guessing. Changes nothing, only reads.",
+  "Проверить ещё раз": "Check again",
+  "Нажмите «Запустить»": "Press “Run”",
+  "Последние ошибки в журнале": "Latest journal errors",
+  "Что грузит сервер": "What loads the server",
+  "память": "memory",
+  // правила (шаблоны из lib/diagnose.ts)
+  "Диск {0} почти полон: {1}%": "Disk {0} is almost full: {1}%",
+  "Диск {0} заполняется: {1}%": "Disk {0} is filling up: {1}%",
+  "На диске {0} кончаются inode: {1}%. Обычно это тысячи мелких файлов (сессии, кэш).": "Disk {0} is running out of inodes: {1}%. Usually thousands of small files (sessions, cache).",
+  "Память занята на {0}%": "Memory is {0}% used",
+  "Подкачка занята на {0}%: серверу не хватает памяти": "Swap is {0}% used: the server is short on memory",
+  "Подкачки нет, а памяти немного. Помогает мастер настройки (swap).": "No swap and little memory. The setup wizard can add swap.",
+  "За сутки ядро убивало процессы из-за нехватки памяти: {0} раз": "In the last day the kernel killed processes for lack of memory: {0} times",
+  "Нагрузка {0} на {1} ядер: сервер перегружен": "Load {0} on {1} cores: the server is overloaded",
+  "Нагрузка {0} на {1} ядер: на пределе": "Load {0} on {1} cores: at the limit",
+  "Служба упала: {0}": "Service failed: {0}",
+  "Контейнер {0}: {1}": "Container {0}: {1}",
+  "Нужна перезагрузка после обновлений": "A reboot is needed after updates",
+  "За час {0} неудачных входов по SSH: идёт подбор пароля. Включите fail2ban и вход по ключу.": "{0} failed SSH logins in the last hour: someone is guessing passwords. Turn on fail2ban and key login.",
+  "Время на сервере не синхронизировано": "Server time is not synchronized",
+  "В журнале за час {0} ошибок (последние ниже)": "{0} errors in the journal in the last hour (latest below)",
+  "Явных проблем не найдено": "No obvious problems found",
+};
