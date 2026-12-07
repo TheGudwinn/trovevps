@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader, Loading } from "../../components/Orb";
 import { EditorView, basicSetup } from "codemirror";
-import { EditorState, type Extension } from "@codemirror/state";
+import { EditorState, Prec, type Extension } from "@codemirror/state";
 import { keymap } from "@codemirror/view";
 import { StreamLanguage, syntaxHighlighting, defaultHighlightStyle } from "@codemirror/language";
 import { javascript } from "@codemirror/lang-javascript";
@@ -54,9 +54,10 @@ function languageFor(path: string): Extension {
 
 const makeTheme = (dark: boolean) => EditorView.theme(
   {
-    "&": { height: "100%", backgroundColor: "var(--color-bg)", color: "var(--color-fg)", fontSize: "13px" },
+    "&": { height: "100%", backgroundColor: "var(--color-panel)", color: "var(--color-fg)", fontSize: "13px" },
     ".cm-scroller": { fontFamily: '"Cascadia Code", "JetBrains Mono", Consolas, monospace' },
-    ".cm-gutters": { backgroundColor: "var(--color-panel)", color: "var(--color-muted)", border: "none" },
+    ".cm-gutters": { backgroundColor: "var(--color-panel)", color: "var(--color-dim)", border: "none", paddingLeft: "10px" },
+    ".cm-content": { padding: "12px 0" },
     ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: dark ? "rgba(255,255,255,0.04)" : "rgba(20,22,26,0.05)" },
     "&.cm-focused .cm-cursor": { borderLeftColor: "var(--accent)" },
     "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection": { backgroundColor: dark ? "#2c3a55 !important" : "#cfe0ff !important" },
@@ -117,7 +118,7 @@ export function Editor({ serverId, path, onClose }: { serverId: string; path: st
         doc: file.data,
         extensions: [
           basicSetup,
-          ...(light ? [syntaxHighlighting(defaultHighlightStyle, { fallback: true }), makeTheme(false)] : [oneDark, makeTheme(true)]),
+          ...(light ? [syntaxHighlighting(defaultHighlightStyle, { fallback: true }), Prec.highest(makeTheme(false))] : [oneDark, Prec.highest(makeTheme(true))]),
           languageFor(path),
           keymap.of([{ key: "Mod-s", preventDefault: true, run: (v) => (saveRef.current(v.state.doc.toString()), true) }]),
           EditorView.updateListener.of((u) => u.docChanged && setDirty(true)),
@@ -185,7 +186,8 @@ export function Editor({ serverId, path, onClose }: { serverId: string; path: st
         )
       )}
       {save.isError && <p className="border-b border-line bg-danger/10 px-4 py-2 text-sm text-danger">{errorMessage(save.error)}</p>}
-      <div className="min-h-0 flex-1">
+      <div className="min-h-0 flex-1 p-4 pt-3">
+        <div className="h-full overflow-hidden rounded-[26px] bg-panel">
         {file.isPending && <Loading text={t("Открываю файл")} />}
         {file.isError && (
           <div className="p-5 text-sm">
@@ -194,6 +196,7 @@ export function Editor({ serverId, path, onClose }: { serverId: string; path: st
           </div>
         )}
         <div ref={hostRef} className="h-full" />
+        </div>
       </div>
     </div>,
     document.body,

@@ -30,7 +30,7 @@ const termTheme = (light: boolean) =>
         brightBlack: "#6b7078", brightRed: "#ff8a80", brightGreen: "#9af5a1", brightYellow: "#f0d98a", brightBlue: "#9dc0ff", brightMagenta: "#e5b8ff", brightCyan: "#92e6f0", brightWhite: "#ffffff",
       };
 
-export function TerminalTab({ tab, active, shown = active, onFocus }: { tab: TermTab; active: boolean; shown?: boolean; onFocus?: () => void }) {
+export function TerminalTab({ tab, active, shown = active, split = false, onFocus }: { tab: TermTab; active: boolean; shown?: boolean; split?: boolean; onFocus?: () => void }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const termRef = useRef<Terminal | null>(null);
   const [status, setStatus] = useState<"connecting" | "open" | "closed" | "error">("connecting");
@@ -192,8 +192,9 @@ export function TerminalTab({ tab, active, shown = active, onFocus }: { tab: Ter
   }, [light]);
 
   return (
-    <div className="relative h-full min-w-0 flex-1" hidden={!shown} onMouseDownCapture={onFocus}>
+    <div className={`relative h-full min-w-0 flex-1 overflow-hidden rounded-[22px] ${split ? "p-px" : ""}`} hidden={!shown} onMouseDownCapture={onFocus}>
       <div ref={hostRef} className="h-full w-full p-3" />
+      {split && <span aria-hidden className={`pointer-events-none absolute inset-0 rounded-[22px] border transition-colors duration-200 ${active ? "border-dim" : "border-line"}`} />}
       {status === "connecting" && <div className="absolute left-5 top-4"><Loader text={t("Подключаюсь")} state="connecting" /></div>}
       {status === "error" && (
         <div className="absolute inset-0 flex items-center justify-center bg-bg/90 p-8">

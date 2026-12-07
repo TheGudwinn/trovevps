@@ -105,7 +105,7 @@ export function TerminalView({ visible }: { visible: boolean }) {
       <div className="flex min-h-0 flex-1">
         <div className="relative mx-5 mb-5 flex min-w-0 flex-1 gap-3 overflow-hidden rounded-[30px] bg-panel p-3">
           {tabs.map((tb) => (
-            <TerminalTab key={tb.id} tab={tb} active={tb.id === activeId && visible} shown={(tb.id === activeId || tb.id === splitId) && visible} onFocus={tb.id === splitId ? () => setActive(tb.id) : undefined} />
+            <TerminalTab key={tb.id} tab={tb} active={tb.id === activeId && visible} shown={(tb.id === activeId || tb.id === splitId) && visible} split={!!splitId} onFocus={tb.id === splitId ? () => setActive(tb.id) : undefined} />
           ))}
           {tabs.length === 0 && (
             <div className="flex h-full min-w-0 flex-1 items-center justify-center p-10">
