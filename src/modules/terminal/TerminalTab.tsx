@@ -19,8 +19,16 @@ import { t } from "../../i18n";
 
 const termTheme = (light: boolean) =>
   light
-    ? { background: "#ffffff", foreground: "#15171a", cursor: "#15171a", selectionBackground: "#cfd3d8" }
-    : { background: "#17181a", foreground: "#f5f5f6", cursor: "#ffffff", selectionBackground: "#3a3d42" };
+    ? {
+        background: "#ffffff", foreground: "#15171a", cursor: "#15171a", selectionBackground: "#cfd3d8",
+        black: "#15171a", red: "#c4281c", green: "#1a7f37", yellow: "#8a6100", blue: "#1f5fbf", magenta: "#9a3fa8", cyan: "#0b7285", white: "#6b7078",
+        brightBlack: "#5b6068", brightRed: "#d83a2e", brightGreen: "#1f8f3f", brightYellow: "#9a6b00", brightBlue: "#2f6fd0", brightMagenta: "#ab4fb8", brightCyan: "#1387a0", brightWhite: "#15171a",
+      }
+    : {
+        background: "#17181a", foreground: "#f5f5f6", cursor: "#ffffff", selectionBackground: "#3a3d42",
+        black: "#2b2d31", red: "#ff6b60", green: "#7ee787", yellow: "#e3c46b", blue: "#79a8ff", magenta: "#d79bff", cyan: "#6fd8e6", white: "#d4d6da",
+        brightBlack: "#6b7078", brightRed: "#ff8a80", brightGreen: "#9af5a1", brightYellow: "#f0d98a", brightBlue: "#9dc0ff", brightMagenta: "#e5b8ff", brightCyan: "#92e6f0", brightWhite: "#ffffff",
+      };
 
 export function TerminalTab({ tab, active, shown = active, onFocus }: { tab: TermTab; active: boolean; shown?: boolean; onFocus?: () => void }) {
   const hostRef = useRef<HTMLDivElement>(null);
