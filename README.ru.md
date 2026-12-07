@@ -137,3 +137,7 @@ src-tauri/      Rust: russh (SSH, SFTP, туннели), keyring, команды
 - [ ] Сборки для macOS и Linux
 
 Нашли ошибку или есть идея? Напишите в [Issues](https://github.com/TheGudwinn/trovevps/issues).
+
+## Лицензия
+
+MIT, см. [LICENSE](LICENSE).

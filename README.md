@@ -137,3 +137,7 @@ src-tauri/      Rust: russh (SSH, SFTP, tunnels), keyring, Tauri commands
 - [ ] macOS and Linux builds
 
 Found a bug or have an idea? Open an [issue](https://github.com/TheGudwinn/trovevps/issues).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
